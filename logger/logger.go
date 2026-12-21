@@ -19,30 +19,30 @@ func InitLogger() {
 	Logger = log.New(os.Stdout, "", log.Lshortfile)
 }
 
+func output(prefix, message string) {
+	Logger.Output(3, prefix+message)
+}
+
 func Debug(message string) {
-        if LogLevel == "debug" || LogLevel == "" {
-                Logger.SetPrefix("[DEBUG] ")
-                Logger.Println(message)
-        }
+	if LogLevel == "debug" || LogLevel == "" {
+		output("[DEBUG] ", message)
+	}
 }
 
 func Info(message string) {
 	if LogLevel == "info" || LogLevel == "debug" || LogLevel == "" {
-		Logger.SetPrefix("[INFO] ")
-		Logger.Println(message)
+		output("[INFO] ", message)
 	}
 }
 
 func Warn(message string) {
 	if LogLevel == "warn" || LogLevel == "info" || LogLevel == "debug" || LogLevel == "" {
-		Logger.SetPrefix("[WARNING] ")
-		Logger.Println(message)
+		output("[WARNING] ", message)
 	}
 }
 
 func Error(message string) {
 	if LogLevel == "error" || LogLevel == "info" || LogLevel == "warn" || LogLevel == "debug" || LogLevel == "" {
-		Logger.SetPrefix("[ERROR] ")
-		Logger.Println(message)
+		output("[ERROR] ", message)
 	}
 }
